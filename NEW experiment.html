@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body {
+                font-family: Verdana, sans-serif;
+                text-align: center;
+                margin: 0;
+                padding: 0;
+            }
+            nav {
+                background-color: #333;
+                overflow: hidden;
+                display: flex;
+                justify-content: center;
+                padding: 10px 0;
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+            }
+            nav a {
+                color: white;
+                text-decoration: none;
+                padding: 14px 20px;
+                display: block;
+                text-align: center;
+                transition: background-color 0.3s, transform 0.3s;
+                cursor: pointer;
+            }
+            nav a:hover {
+                background-color: #575757;
+                border-radius: 5px;
+                transform: scale(1.1);
+            }
+            .frame-container {
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                gap: 20px;
+                margin: 20px;
+            }
+            .frame {
+                border: 2px solid black;
+                border-radius: 10px;
+                padding: 10px;
+                text-align: center;
+            }
+            .frame img {
+                width: 150px;
+                height: 150px;
+                border: 2px solid black;
+                border-radius: 10px;
+            }
+            .frame p {
+                margin-top: 10px;
+                font-size: 16px;
+                font-weight: bold;
+                border: 2px solid black;
+                padding: 5px;
+                border-radius: 5px;
+            }
+            /* Add smooth scrolling */
+            html {
+                scroll-behavior: smooth;
+            }
+            /* Add this CSS rule to style the h1 element */
+            #students h1 {              
+                color: #080808; /* Dark text color */
+                padding: 10px; /* Add some padding */
+                border-radius: 5px; /* Rounded corners */
+                margin: 20px 0; /* Add spacing around the element */
+            }
+            /* Add this CSS rule to style the h1 element in the #home section */
+            #home h1 {
+                color: #333; /* Dark text color */
+                margin: 0; /* Remove default margin */
+            }
+            /* Style for the frame around the heading */
+            #home .frame {
+                border: 2px solid black; /* Frame border */
+                border-radius: 10px; /* Rounded corners */
+                padding: 20px; /* Padding inside the frame */
+                margin: 20px auto; /* Center the frame and add spacing */
+                width: 50%; /* Set the width of the frame */
+                background-color: #f0f8ff; /* Light blue background */
+                text-align: center; /* Center the text */
+            }
+            /* Style for the About and Contact frameset */
+            #about-contact .frame-container {
+                display: flex; /* Use flexbox for alignment */
+                justify-content: space-around; /* Space out the frames evenly */
+                align-items: flex-start; /* Align items at the top */
+                margin: 20px;
+            }
+            #about-contact .frame {
+                border: 2px solid black; /* Frame border */
+                border-radius: 10px; /* Rounded corners */
+                padding: 20px; /* Padding inside the frame */
+                width: 45%; /* Set the width of each frame */
+                background-color: #f9f9f9; /* Light gray background */
+                text-align: center; /* Center the text */
+            }
+            #about-contact h1 {
+                color: #333; /* Dark text color */
+                margin-bottom: 10px; /* Add spacing below the heading */
+            }
+            section {
+                display: none; /* Hide all sections by default */
+            }
+            section.active {
+                display: block; /* Show only the active section */
+            }
+        </style>
+        <script>
+            // JavaScript to toggle sections
+            document.addEventListener("DOMContentLoaded", () => {
+                const navLinks = document.querySelectorAll("nav a");
+                const sections = document.querySelectorAll("section");
+
+                navLinks.forEach(link => {
+                    link.addEventListener("click", () => {
+                        const targetId = link.getAttribute("data-target");
+                        sections.forEach(section => {
+                            section.classList.remove("active"); // Hide all sections
+                        });
+                        document.getElementById(targetId).classList.add("active"); // Show the target section
+                    });
+                });
+
+                // Show the "Home" section by default
+                document.getElementById("home").classList.add("active");
+            });
+        </script>
+    </head>
+    <body>
+        <nav>
+            <a data-target="home">Home</a>
+            <a data-target="students">Students</a>
+            <a data-target="about-contact">About & Contact</a>
+        </nav>
+        <section id="home">
+            <div class="frame">
+                <h1>Welcome to Baryong Soksay</h1>
+            </div>
+        </section>
+        <section id="students">
+            <h1>BSED-SS31 STUDENTS</h1>
+            <div class="frame-container">
+                <!-- Repeat this block for each classmate -->
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\ANYAYAHAN.jpg" alt="Classmate 1">
+                    <p>Anyayahan</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\BEDANIA.jpeg" alt="Classmate 2">
+                    <p>Bedania</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\BRONCANO.JPG" alt="Classmate 3">
+                    <p>Broncano</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\CINCO, N.jpg" alt="Classmate 4">
+                    <p>Cinco, N.</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\Cinco, S.jpg" alt="Classmate 5">
+                    <p>Cinco S.</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\CONCEPCION.jpg" alt="Classmate 6">
+                    <p>Concepcion</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\CORTEZ .jpeg" alt="Classmate 7">
+                    <p>Cortez</p>  
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\CURA.jpeg" alt="Classmate 8">
+                    <p>Cura</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\DE GUZMAN.jpg" alt="Classmate 9">
+                    <p>Deguzman</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\DEL BARRIO .jpeg" alt="Classmate 10">
+                    <p>Del Barrio</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\DEL ROSARIO.jpg" alt="Classmate 11">
+                    <p>Del Rosario</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\DELA CRUZ.jpg" alt="Classmate 12">
+                    <p>Dela Cruz</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\DELA PEÑA .jpg" alt="Classmate 13">
+                    <p>Dela Peña</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\DIONISIO.png" alt="Classmate 14">
+                    <p>Dionisio</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\ESTABILLO, F..jpg" alt="Classmate 15">
+                    <p>Estabillo, F.</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\Estabillo, R_.jpg" alt="Classmate 16">
+                    <p>Estabillo, R.</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\EVANGELISTA.jpg" alt="Classmate 17">
+                    <p>Evangelista</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\FERRER,ANGELINA.jpeg" alt="Classmate 18">
+                    <p>Ferrer</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\GAMBOA .jpeg" alt="Classmate 19">
+                    <p>Gamboa</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\GATAN .jpeg" alt="Classmate 20">
+                    <p>Gatan</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\GULANE .png" alt="Classmate 21">
+                    <p>Gulane</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\HERNANDEZ, GLEN.jpeg" alt="Classmate 22">
+                    <p>Hernandez</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\JASON .jpg" alt="Classmate 23">
+                    <p>Jason</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\LITA.jpeg" alt="Classmate 24">
+                    <p>Lita</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\LUMABAS.jpg" alt="Classmate 25">
+                    <p>Lumabas</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\MANALASTAS .jpeg" alt="Classmate 26">
+                    <p>Manalastas</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\MOMO.jpg" alt="Classmate 27">
+                    <p>Momo</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\NARVARTE .jpg" alt="Classmate 28">
+                    <p>Narvarte</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\OCTAVIANO.jpg" alt="Classmate 29">
+                    <p>Octaviano</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\OLAZO.jpeg" alt="Classmate 30">
+                    <p>Olazo</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\PAGULAYAN .jpg" alt="Classmate 31">
+                    <p>Pagulayan</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\PEDREZUELA, JOMAR M.jpg" alt="Classmate 32">
+                    <p>Pedrezuela</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\PINGOL .jpg" alt="Classmate 33">
+                    <p>Pingol</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\PUNO.jpeg" alt="Classmate 34">
+                    <p>Puno</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\RANTE .jpg" alt="Classmate 35">
+                    <p>Rante</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\REY.jpeg" alt="Classmate 36">
+                    <p>Rey</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\Romero.jpeg" alt="Classmate 37">
+                    <p>Romero</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\Ronquillo.jpeg" alt="Classmate 38">
+                    <p>Ronquillo</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\SANTOLLANO .jpg" alt="Classmate 39">
+                    <p>Santollano</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\SIOBAL.jpg" alt="Classmate 40">
+                    <p>Siobal</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\SOLIMAN.png" alt="Classmate 41">
+                    <p>Soliman</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\SUMAYANG .JPG" alt="Classmate 42">
+                    <p>Sumayang</p>
+                </div>
+                <div class="frame">
+                    <img src="C:\Users\ERVIN\Pictures\SS31 ID PICTURE\TERRADO .jpg" alt="Classmate 43">
+                    <p>Terrado</p>
+                </div>
+                <!-- Add more frames as needed -->
+            </div>
+        </section>
+        <section id="about-contact">
+            <div class="frame-container">
+                <div class="frame">
+                    <h1>About</h1>
+                    <p>Baryong Soksay is the official page of our class, created to showcase who we are, what we do, and what we achieve together. This space highlights our class profile, activities, and accomplishments—serving as a record of our journey and growth.
+
+                        More than just a page, Baryong Soksay reflects our teamwork, dedication, and the spirit of learning that we share as a class. Here, we celebrate both our academic milestones and the small wins that make our experiences memorable..</p>
+                </div>
+                    <p>Our Section has 20 Girls and 23 Boys</p>
+                <div class="frame">
+                    <h1>Contact</h1>
+                    <p>Contact us at Baryong Soksay FB Page</p>
+                    <p>President: Ron Carl M. Siobal</p>
+                    <p>Vice President: Edrian Santollano</p>
+                    <p>Secretary: Ervin Patrick L. Gulane</p>
+                    <p>Assisant Secretary: Angelina E. Ferrer</p>
+                    <p>Tresurer: Ronalyn Ronquillo</p>
+                    <p>Auditor: Ienne Rizzle Rante</p>
+                    <p>P.I.O.: Andave Charles Terrado</p>
+                </div>
+            </div>
+        </section>
+    </body>
+</html>
